@@ -1,0 +1,16 @@
+services:
+
+  gateway:
+    build: .
+    volumes:
+      - .:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - GATEWAY_PORT=5001
+      - AGENTIC_BASE=${AGENTIC_BASE:-http://localhost:5002}
+      - GATEWAY_API_KEY=${GATEWAY_API_KEY:-}
+    ports:
+      - "5001:5001"
+    stdin_open: true
+    tty: true
